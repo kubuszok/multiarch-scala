@@ -118,15 +118,20 @@ Flag groups from multiple providers are deduplicated by exact group equality.
 ## Testing
 
 ```bash
-sbt test                              # Core unit tests
-sbt test-project-native/nativeLink    # Integration: SN + curl provider
-sbt test-project-jlink/releasePackage # Integration: JLink packaging
+sbt --client test                                         # Core unit tests
+(cd test-project-native && sbt --client nativeLink)       # Integration: SN + curl provider
+(cd test-project-jlink && sbt --client releasePackage)    # Integration: JLink packaging
 ```
+
+The `test-project-*` directories are separate sbt builds, each with its own server. Run sbt only as
+`sbt --client "<tasks joined with ;>"`; the `sbt@kubuszok` plugin's guard refuses bare `sbt` and shuts the
+servers down when the session ends (see its `sbt-server` skill). The `metals@kubuszok` plugin provides the
+`metals` MCP server for lookups and compile errors.
 
 `multiarch-resources` and `multiarch-serviceloader` are `projectMatrix` modules: every
 platform × Scala-version row is its own project, so `+x/test` does not apply. The rows are
 `<module>` (JVM 2.13), `<module>3`, `<module>JS`, `<module>JS3`, `<module>Native`,
-`<module>Native3` — e.g. `sbt multiarchServiceLoaderJS3/test`. Native rows need a local clang.
+`<module>Native3` — e.g. `sbt --client multiarchServiceLoaderJS3/test`. Native rows need a local clang.
 
 ## Skill Dispatch
 

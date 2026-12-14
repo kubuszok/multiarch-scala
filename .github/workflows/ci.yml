@@ -110,7 +110,7 @@ jobs:
           cache: sbt
       - uses: sbt/setup-sbt@v1
       - name: Install zig
-        uses: goto-bus-stop/setup-zig@v2
+        uses: mlugg/setup-zig@v2
         with:
           version: 0.14.0
       - name: Determine version

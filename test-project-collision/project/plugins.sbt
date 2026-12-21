@@ -2,5 +2,5 @@
 addSbtPlugin("com.kubuszok" % "sbt-multiarch-scala" % sys.props.getOrElse("plugin.version", "0.1.0-SNAPSHOT"))
 
 // Required dependencies for the plugin
-addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.13")
+addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.14")
 addSbtPlugin("com.eed3si9n" % "sbt-projectmatrix" % "0.11.0")

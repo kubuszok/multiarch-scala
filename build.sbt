@@ -265,15 +265,15 @@ lazy val plugin = project
   .settings(
     name := "sbt-multiarch-scala",
     projectType := ProjectType.JarOnly,
-    // Cross-build for sbt 1.x (Scala 2.12) and sbt 2.0 (Scala 3).
-    // sbt 2.0.0 is itself built against Scala 3.8.4, so the plugin must compile
-    // with 3.8.4 to read sbt's TASTy (3.7.2 cannot read 3.8.4 TASTy).
-    crossScalaVersions := Seq("3.8.4", "2.12.21"),
+    // Cross-build for sbt 1.x (Scala 2.12) and sbt 2 (Scala 3).
+    // The sbt 2 axis targets sbt 2.1.2 on Scala 3.9.0, the Scala sbt 2.1.x and sbt-scala-native
+    // 0.5.14 are built with: an older compiler cannot read their TASTy, so sbt 2.0.x is not supported.
+    crossScalaVersions := Seq("3.9.0", "2.12.21"),
     scalaVersion := "2.12.21",
     (pluginCrossBuild / sbtVersion) := {
       scalaBinaryVersion.value match {
         case "2.12" => "1.12.12"
-        case _      => "2.0.0"
+        case _      => "2.1.2"
       }
     },
     // sbt-scala-native HAS a sbt-2.0 (_sbt2_3) build, so keep it on both axes.
@@ -288,7 +288,7 @@ lazy val plugin = project
       } else Seq.empty
     },
     // munit for the EmbeddedResourcesGen unit test. munit 1.0.x has a Scala 2.12 build; the
-    // sbt-2.0 (Scala 3.8.4) axis has no compatible munit, so gate the dep + test source on 2.12.
+    // sbt 2 (Scala 3) axis has no compatible munit, so gate the dep + test source on 2.12.
     libraryDependencies ++= {
       if (scalaBinaryVersion.value == "2.12") Seq("org.scalameta" %% "munit" % "1.0.4" % Test)
       else Seq.empty
